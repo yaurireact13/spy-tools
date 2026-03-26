@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spy Products Tool</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🔥</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a class="logo-mark" href="#">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">Spy<span>Products</span></div>
+      </a>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Principal</div>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="products">
+        <span class="nav-icon">🛍️</span> Productos
+        <span class="nav-badge" id="products-count">0</span>
+      </button>
+      <button class="nav-item" data-page="favorites">
+        <span class="nav-icon">⭐</span> Favoritos
+      </button>
+
+      <div class="nav-label">Análisis</div>
+      <button class="nav-item" data-page="analytics">
+        <span class="nav-icon">📈</span> Estadísticas
+      </button>
+      <button class="nav-item" data-page="winners">
+        <span class="nav-icon">🏆</span> Ganadores
+      </button>
+
+      <div class="nav-label">Herramientas</div>
+      <button class="nav-item" id="open-add-modal">
+        <span class="nav-icon">➕</span> Nuevo Producto
+      </button>
+      <button class="nav-item" id="export-btn">
+        <span class="nav-icon">📥</span> Exportar Datos
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="version">v1.0.0 · Spy Products Tool</div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="btn btn-secondary btn-icon" id="menu-toggle" style="display:none">☰</button>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar productos..." />
+      </div>
+      <button class="btn btn-primary btn-sm" id="topbar-add-btn">
+        ➕ Agregar
+      </button>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+      <!-- DASHBOARD PAGE -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="insight-card" id="insight-card" style="display:none">
+          <div class="insight-title">💡 Insight del sistema</div>
+          <div class="insight-text" id="insight-text"></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <h2 style="font-family:var(--font-display); font-size:16px; font-weight:700;">Productos Recientes</h2>
+          <button class="btn btn-secondary btn-sm" data-page="products" onclick="App.navigate('products')">Ver todos →</button>
+        </div>
+        <div class="products-grid" id="dashboard-recent"></div>
+      </div>
+
+      <!-- PRODUCTS PAGE -->
+      <div class="page" id="page-products">
+        <div class="products-header">
+          <div class="filter-bar" id="filter-bar">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn winner" data-filter="Ganador">🏆 Ganadores</button>
+            <button class="filter-btn testing" data-filter="Probando">🧪 Probando</button>
+            <button class="filter-btn loser" data-filter="Malo">❌ Malos</button>
+          </div>
+          <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+            <select class="form-control" id="platform-filter" style="width:auto; padding:7px 12px; font-size:12px;">
+              <option value="">Todas las plataformas</option>
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>YouTube</option>
+              <option>Pinterest</option>
+              <option>Twitter</option>
+              <option>Otro</option>
+            </select>
+            <select class="form-control" id="sort-select" style="width:auto; padding:7px 12px; font-size:12px;">
+              <option value="created_at">Más recientes</option>
+              <option value="ai_score">Mayor score IA</option>
+              <option value="price">Precio</option>
+              <option value="name">Nombre</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+
+      <!-- FAVORITES PAGE -->
+      <div class="page" id="page-favorites">
+        <div style="margin-bottom:20px;">
+          <h2 style="font-family:var(--font-display); font-size:18px; font-weight:800;">⭐ Productos Favoritos</h2>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Productos marcados como favoritos</p>
+        </div>
+        <div class="products-grid" id="favorites-grid"></div>
+      </div>
+
+      <!-- ANALYTICS PAGE -->
+      <div class="page" id="page-analytics">
+        <div style="margin-bottom:20px;">
+          <h2 style="font-family:var(--font-display); font-size:18px; font-weight:800;">📈 Estadísticas</h2>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Análisis de tus productos y estrategias</p>
+        </div>
+        <div id="analytics-content"></div>
+      </div>
+
+      <!-- WINNERS PAGE -->
+      <div class="page" id="page-winners">
+        <div style="margin-bottom:20px; display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <h2 style="font-family:var(--font-display); font-size:18px; font-weight:800;">🏆 Productos Ganadores</h2>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Los mejores productos según estado y score IA</p>
+          </div>
+          <button class="btn btn-ai btn-sm" id="analyze-all-btn">
+            🤖 Analizar todos con IA
+          </button>
+        </div>
+        <div class="products-grid" id="winners-grid"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ADD/EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">Nuevo Producto</h2>
+      <button class="modal-close" onclick="App.closeModal('product-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="product-id" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Nombre del producto *</label>
+          <input type="text" class="form-control" id="f-name" placeholder="Ej: Masajeador Cervical Pro" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Precio (USD)</label>
+          <input type="number" class="form-control" id="f-price" placeholder="29.99" min="0" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Plataforma *</label>
+          <select class="form-control" id="f-platform">
+            <option value="TikTok">TikTok</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Instagram">Instagram</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Pinterest">Pinterest</option>
+            <option value="Twitter">Twitter</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estado</label>
+          <select class="form-control" id="f-status">
+            <option value="Probando">🧪 Probando</option>
+            <option value="Ganador">🏆 Ganador</option>
+            <option value="Malo">❌ Malo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo de video</label>
+          <select class="form-control" id="f-video-type">
+            <option value="problema-solucion">Problema - Solución</option>
+            <option value="historia">Historia</option>
+            <option value="demostracion">Demostración</option>
+            <option value="testimonial">Testimonial</option>
+            <option value="ugc">UGC</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Link del anuncio</label>
+          <input type="url" class="form-control" id="f-ad-link" placeholder="https://..." />
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Copy del anuncio</label>
+          <textarea class="form-control" id="f-ad-copy" rows="4" placeholder="Escribe o pega el copy del anuncio aquí..."></textarea>
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Imagen (URL)</label>
+          <input type="url" class="form-control" id="f-image-url" placeholder="https://imagen.com/producto.jpg" />
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Subir imagen</label>
+          <div class="image-upload-area" onclick="document.getElementById('f-image-file').click()">
+            <div class="upload-icon">📷</div>
+            <p id="upload-label">Haz clic para subir una imagen (max 5MB)</p>
+            <input type="file" id="f-image-file" accept="image/*" style="display:none" onchange="App.handleFileChange(this)" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="App.closeModal('product-modal')">Cancelar</button>
+      <button class="btn btn-primary" id="save-product-btn" onclick="App.saveProduct()">
+        💾 Guardar Producto
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal detail-modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="detail-title">Detalle del Producto</h2>
+      <button class="modal-close" onclick="App.closeModal('detail-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer" id="detail-footer"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
